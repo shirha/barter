@@ -25,9 +25,10 @@
         }
 
         .calculator-container {
-            max-width: 480px;
+            max-width: 350px;
             margin: 0 auto;
-            background: rgba(255, 255, 255, 0.8) url("ChatGPT-coinbag.png") no-repeat center/contain;
+            background: rgba(255, 255, 255, 0.8) url("ChatGPT-coinbag.png") no-repeat;
+            background-size: contain;
             background-blend-mode: lighten;
         }
 
@@ -88,7 +89,7 @@
 
         .coin-row {
             display: grid;
-            grid-template-columns: 40px 40px 40px 20px 80px 20px 80px;
+            grid-template-columns: 2fr 2fr 2fr 1fr 4fr 1fr 4fr;
             align-items: center;
             margin: 5px 0;
         }
@@ -211,6 +212,9 @@
             padding: 4px 0;
         }
 
+        .input-group label {white-space: nowrap;}
+        .premium-section .input-group {font-size: 20px;}
+
         @media (max-width: 500px) {
             h2 { font-size: 28px; }
             #silverPrice, #amount { width: 90px; }
@@ -244,7 +248,7 @@
         </div>
 
         <div class="input-group">
-            <label>Gold: <input id="goldPrice" class="input-field" type="number" step="0.01" value="1850.00" onfocus="this.select();"></label>
+            <label>Gold:&thinsp;<input id="goldPrice" class="input-field" type="number" step="0.01" value="1850.00" onfocus="this.select();"></label>
             <div class="nickel-controls">
                 <button class="nickel-btn">+</button>
                 <span id="nickelIndicator">5¢</span>
@@ -253,8 +257,8 @@
         </div>
 
         <div class="input-group">
-            <label>Spot: <input id="silverPrice" class="input-field" type="number" step="0.001" value="21.000" onfocus="this.select();"></label>
-            <label>Amt: <input id="amount" class="input-field" type="number" step="0.01" value="100.00" onfocus="this.select();"></label>
+            <label>Spot:&thinsp;<input id="silverPrice" class="input-field" type="number" step="0.001" value="21.000" onfocus="this.select();"></label>&thinsp;
+            <label>Amt:&thinsp;<input id="amount" class="input-field" type="number" step="0.01" value="100.00" onfocus="this.select();"></label>
         </div>
 
         <button class="coin-toggle" id="silverRounds">Silver Rounds</button>
@@ -302,9 +306,9 @@
         </div>
 
         <div class="totals">
-            <div>Face: <span id="faceValue">0.00</span></div>
-            <div>Ozt: <span id="troyOunces">0.00</span></div>
-            <div>Total: <span id="totalValue">0.00</span></div>
+            <div>Face:&thinsp;<span id="faceValue">0.00</span></div>
+            <div>Ozt:&thinsp;<span id="troyOunces">0.00</span></div>
+            <div>Total:&thinsp;<span id="totalValue">0.00</span></div>
         </div>
 
         <div class="premium-section">
@@ -312,19 +316,19 @@
             <button class="coin-toggle" id="premiumToggle">Premiums</button>
             <!--div class="premium-controls"-->
               <div class="input-group">
-                <label>Ozt: <select id="troySelect" class="input-field">
+                <label>Ozt:&thinsp;<select id="troySelect" class="input-field">
                     <option value="0.715" selected>Junk (0.715)</option> <!-- actual 0.7234 -->
                     <option value="0.77344">Dollar (0.773)</option>      <!-- actual 0.77344 +100% prem -->
                     <option value="1">Round (1)</option>
                     <option value="32.15">Kilo (32.15)</option> <!-- spot=31.104 is price=999.99 -->
                     <option value="500">Mbox (500)</option>
                     <option value="1" data-metal="gold">Gold (1)</option>
-                </select></label>
-                <label>Step %: <input id="premiumWheel" class="input-field" type="number" step="0.5" value="1.0" min="0.5" max="10"></label>
+                </select></label>&thinsp;
+                <label>Step%:&thinsp;<input id="premiumWheel" class="input-field" type="number" step="0.5" value="1.0" min="0.5" max="10"></label>
               </div>
               <div class="input-group">
-                <label>Price: <input id="priceInput" class="input-field" type="number" step="1" min="0.0" placeholder="price" onfocus="this.select();"></label>
-                <label>Prem %: <input id="premInput" class="input-field" type="number" step="0.5" min="-10.0"  max="100" placeholder="prem" onfocus="this.select();"></label>
+                <label>Price:&thinsp;<input id="priceInput" class="input-field" type="number" step="1" min="0.0" placeholder="price" onfocus="this.select();"></label>&thinsp;
+                <label>Prem%:&thinsp;<input id="premInput" class="input-field" type="number" step="0.5" min="-10.0"  max="100" placeholder="prem" onfocus="this.select();"></label>
               </div>  
             <!--/div-->
             <table id="premiumTable" class="premium-table" style="display: none;">
